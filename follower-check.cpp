@@ -8,30 +8,24 @@ Alter file reading as needed to suit txt file export from Instagram
 #include <fstream>
 using namespace std;
 
+bool checkFileOpen(ifstream & fin, string fileType)
+{
+	if (!fin) {
+		cout << fileType << " could not be opened" << endl;
+		return false;
+	}
+	return true;
+}
+
 int main()
 {
-	bool openFile = true;
-
 	ifstream fin1("following.txt");
-	if (!fin1)
-	{
-		cout << "Following could not be opened" << endl;
-		openFile = false;
-	}
-
 	ifstream fin2("followers.txt");
-	if (!fin2)
-	{
-		cout << "Followers could not be opened" << endl;
-		openFile = false;
-	}
 
-	if (openFile == false)
+	if (checkFileOpen(fin1, "Following") == false || checkFileOpen(fin2, "Followers") == false)
 	{
 		return EXIT_FAILURE;
 	}
-
-
 
 	cout << "List of people not following back:" << endl;
 
